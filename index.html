@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Something I Never Said 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#1d1416}
+  body{font-family:'Cormorant Garamond',Georgia,serif;color:#4a2a2e}
+
+  /* ---------- screens ---------- */
+  .screen{position:fixed;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+  .screen.active{opacity:1;visibility:visible}
+  /* soft blurred copy of the background fills any empty space around the card */
+  .screen::before{content:'';position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(28px) brightness(.9);transform:scale(1.1)}
+
+  /* the card keeps the exact shape of each background, so text never moves off the design */
+  .card{position:relative;width:min(100vw, 100dvh * var(--ratio));aspect-ratio:var(--ratio);background:var(--bg) center/cover no-repeat;
+        container-type:inline-size;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.25)}
+  .box{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  /* text styles (sizes scale with the card) */
+  .script{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.05}
+  .small{font-family:'Jost',sans-serif;font-size:3.1cqw;letter-spacing:.32em;text-transform:uppercase}
+  .body{font-size:5.4cqw;line-height:1.38;font-weight:500}
+
+  .btn{margin-top:6cqw;font-family:'Jost',sans-serif;font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+       padding:3.6cqw 7cqw;border:0;border-radius:99px;cursor:pointer;background:#B7303F;color:#fff;box-shadow:0 2cqw 5cqw rgba(183,48,63,.35);
+       opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s,background .3s}
+  .btn.show{opacity:1;transform:none}
+  .btn:active{transform:scale(.96)}
+
+  /* fade-in for lines inside a screen */
+  .in{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
+  .active .in{opacity:1;transform:none}
+  .active .d1{transition-delay:.6s}.active .d2{transition-delay:1.3s}.active .d3{transition-delay:2s}.active .d4{transition-delay:2.7s}
+
+  /* ---------- Screen 1 : white textured + hearts ---------- */
+  #s1{--ratio:736/1308}
+  #s1 .box{left:10%;right:10%;top:24%}
+  #s1 .small{color:#a9445a}
+  #s1 .script{font-size:17cqw;color:#9E1F33;margin:3cqw 0 5cqw}
+  #s1 .body{color:#5b3b40}
+  .envelope{width:22cqw;height:15cqw;margin-top:8cqw;position:relative;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+  .envelope::before{content:'';position:absolute;inset:0;background:#F6D7DD;border-radius:1.2cqw;box-shadow:0 2cqw 4cqw rgba(158,31,51,.25)}
+  .envelope::after{content:'';position:absolute;left:0;right:0;top:0;height:60%;background:#EDBAC4;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:1.2cqw 1.2cqw 0 0}
+  .envelope span{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);width:6cqw;height:6cqw;border-radius:50%;background:#B7303F;color:#fff;font-size:3cqw;display:grid;place-items:center}
+  @keyframes bob{50%{transform:translateY(-1.6cqw) rotate(-2deg)}}
+  .hint{font-family:'Jost',sans-serif;font-size:3cqw;letter-spacing:.2em;text-transform:uppercase;color:#a9445a;margin-top:3cqw}
+
+  /* ---------- Screen 2 : pink love letter ---------- */
+  #s2{--ratio:736/1104}
+  #s2 .box{left:13%;right:13%;top:20%;bottom:12%;justify-content:flex-start}
+  #s2 .script{font-size:11cqw;color:#B7303F;margin-bottom:3cqw;align-self:flex-start}
+  #letter{font-size:4.6cqw;line-height:1.5;text-align:left;color:#4a2a2e;white-space:pre-line;min-height:48cqw;font-weight:500}
+  #letter::after{content:'|';color:#B7303F;animation:blink 1s step-end infinite}
+  #letter.done::after{display:none}
+  @keyframes blink{50%{opacity:0}}
+  #s2 .sign{align-self:flex-end;font-size:8cqw;color:#B7303F;margin-top:2cqw;opacity:0;transition:opacity 1s}
+  #s2 .sign.show{opacity:1}
+  #s2 .btn{margin-top:4cqw}
+
+  /* ---------- Screen 3 : maroon frame + couple ---------- */
+  #s3{--ratio:736/1308}
+  #s3 .card{background-size:103% auto;background-position:right center}
+  #s3 .box{left:15%;right:13%;top:11%;align-items:flex-start}
+  #s3 .script{font-size:12cqw;color:#7A111C}
+  #s3 .small{color:#7A111C;margin:1cqw 0 3cqw;text-align:left}
+  .memories{list-style:none;width:100%;text-align:left}
+  .memories li{font-size:4.6cqw;line-height:1.28;font-weight:500;color:#4a1e22;padding:2cqw 0 2cqw 6.5cqw;position:relative;border-bottom:1px dashed rgba(122,17,28,.25)}
+  .memories li::before{content:'♥';position:absolute;left:0;top:2cqw;color:#B7303F;font-size:4.2cqw}
+  #to4{position:absolute;right:11%;top:76%;margin:0;background:#7A111C}
+
+  /* ---------- Screen 4 : holding hands ---------- */
+  #s4{--ratio:736/1308}
+  #s4 .top{left:8%;right:8%;top:11%}
+  #s4 .script{font-size:15cqw;color:#9E1F33}
+  #s4 .body{color:#6a3c46;margin-top:4cqw;font-size:5cqw}
+  #yes,#no{position:absolute;margin:0;opacity:1;transform:none;z-index:5}
+  #yes{left:12%;top:81%;background:#B7303F;transform-origin:left center;transition:transform .3s}
+  #no{left:60%;top:81%;background:#fff;color:#9E1F33;box-shadow:0 2cqw 5cqw rgba(0,0,0,.1);transition:left .4s ease,top .4s ease}
+  #noText{position:absolute;left:0;right:0;top:91%;font-family:'Jost',sans-serif;font-size:3.4cqw;color:#9E1F33;letter-spacing:.06em;text-align:center}
+
+  /* ---------- Screen 5 : bears + sunflowers ---------- */
+  #s5{--ratio:736/1307}
+  #s5 .box{left:9%;right:14%;top:21%}
+  #s5 .small{color:#c0607a}
+  #s5 .script{font-size:13cqw;color:#B7303F;margin:3cqw 0 4cqw}
+  #s5 .body{color:#5b3b40}
+  #s5 .from{font-family:'Pinyon Script',cursive;font-size:8cqw;color:#9E1F33;margin-top:5cqw}
+  #replay{background:#fff;color:#B7303F;margin-top:5cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.08)}
+
+  /* floating hearts */
+  .heart{position:fixed;bottom:-30px;pointer-events:none;z-index:30;animation:rise linear forwards}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+  /* music button */
+  #music{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:40;width:44px;height:44px;border-radius:50%;border:0;
+         background:rgba(255,255,255,.85);color:#B7303F;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none}
+  #music.on{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<button id="music" aria-label="Music">♫</button>
+<audio id="song" loop preload="auto"></audio>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="s1">
+  <div class="card">
+    <div class="box">
+      <div class="small in">For you, only you</div>
+      <div class="script in d1">Hey <span class="toName"></span>,</div>
+      <p class="body in d2">I know things broke between us…<br>but there's something I never said.</p>
+      <div class="envelope in d3" id="openLetter"><span>♥</span></div>
+      <div class="hint in d4">Tap to open</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+  <div class="card">
+    <div class="box">
+      <div class="script">Dear <span class="toName"></span>,</div>
+      <p id="letter"></p>
+      <div class="sign" id="sign">yours, still</div>
+      <button class="btn" id="to3">Continue</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="s3">
+  <div class="card">
+    <div class="box">
+      <div class="script in">Remember<br>us?</div>
+      <div class="small in d1">The little things I miss</div>
+      <ul class="memories" id="memories"></ul>
+    </div>
+    <button class="btn" id="to4">Next ♥</button>
+  </div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="s4">
+  <div class="card">
+    <div class="box top">
+      <div class="script in">Will you hold<br>my hand again?</div>
+      <p class="body in d1">One more chance.<br>I'll choose you, every single day.</p>
+    </div>
+    <button class="btn" id="yes">Yes ♥</button>
+    <button class="btn" id="no">No</button>
+    <div id="noText"></div>
+  </div>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="s5">
+  <div class="card">
+    <div class="box">
+      <div class="small in">You said yes</div>
+      <div class="script in d1">Thank you for<br>choosing us again</div>
+      <p class="body in d2">I promise to love you louder,<br>listen better, and never let go.</p>
+      <div class="from in d3">Forever yours, <span class="fromName"></span></div>
+      <button class="btn" id="replay">Read again</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* =========================================================
+     EDIT FOR EACH ORDER
+     ========================================================= */
+  const TO_NAME   = "Love";      // the person receiving the surprise
+  const FROM_NAME = "Me";        // the person sending it
+
+  // Background for each screen, in order (file names without .jpg / .jpeg)
+  const BACKGROUNDS = ["p1 image", "p1 image2", "p1 image3", "p1 image4", "p1 image5"];
+  const SONG = "p1";             // song file name without .mp3 / .mpeg ("" = no music)
+
+  const LETTER = `I'm sorry.
+For the words I said in anger, and the ones I was too proud to say.
+For letting my ego speak louder than my heart.
+Losing you taught me what really matters.
+It was always you.`;
+
+  const MEMORIES = [
+    "Our late-night calls that never wanted to end",
+    "The way you laugh at my silliest jokes",
+    "Every fight that ended in a tight hug",
+    "Simply being yours"
+  ];
+  /* ========================================================= */
+
+  // ----- load backgrounds (works for .jpg, .jpeg or .png) -----
+  function loadImage(name, exts, done){
+    if (!exts.length) return;
+    const img = new Image();
+    img.onload = () => done(img);
+    img.onerror = () => loadImage(name, exts.slice(1), done);
+    img.src = name + exts[0];
+  }
+  BACKGROUNDS.forEach((name, k) => {
+    loadImage(name, ['.jpg', '.jpeg', '.png', '.JPG', '.JPEG'], img => {
+      const s = document.getElementById('s' + (k + 1));
+      s.style.setProperty('--bg', `url("${img.src}")`);
+      s.style.setProperty('--ratio', img.naturalWidth + '/' + img.naturalHeight);
+    });
+  });
+
+  document.querySelectorAll('.toName').forEach(e => e.textContent = TO_NAME);
+  document.querySelectorAll('.fromName').forEach(e => e.textContent = FROM_NAME);
+
+  // ----- screen switching -----
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 's2') typeLetter();
+    if (id === 's3') showMemories();
+    if (id === 's5') { burst(40); setTimeout(() => document.getElementById('replay').classList.add('show'), 3500); }
+  }
+
+  // ----- music -----
+  const song = document.getElementById('song'), musicBtn = document.getElementById('music');
+  const songExts = ['.mp3', '.mpeg', '.m4a'];
+  let songTry = 0;
+  function startMusic(){
+    if (!SONG || !song.paused) return;
+    song.src = SONG + songExts[songTry];
+    song.play().then(() => { musicBtn.style.display = 'block'; musicBtn.classList.add('on'); }).catch(() => {});
+  }
+  // if the song isn't .mp3, try .mpeg then .m4a
+  song.addEventListener('error', () => { if (++songTry < songExts.length) { song.src = SONG + songExts[songTry]; song.play().catch(() => {}); } });
+  song.addEventListener('playing', () => { musicBtn.style.display = 'block'; musicBtn.classList.add('on'); });
+  musicBtn.onclick = () => {
+    if (song.paused){ song.play(); musicBtn.classList.add('on'); }
+    else { song.pause(); musicBtn.classList.remove('on'); }
+  };
+
+  // ----- screen 1 -> 2 -----
+  document.getElementById('openLetter').onclick = () => { startMusic(); go('s2'); };
+
+  // ----- screen 2: typewriter letter -----
+  let typed = false;
+  function typeLetter(){
+    if (typed) return; typed = true;
+    const el = document.getElementById('letter'); let i = 0;
+    const t = setInterval(() => {
+      el.textContent = LETTER.slice(0, ++i);
+      if (i >= LETTER.length){
+        clearInterval(t); el.classList.add('done');
+        document.getElementById('sign').classList.add('show');
+        setTimeout(() => document.getElementById('to3').classList.add('show'), 700);
+      }
+    }, 45);
+  }
+  document.getElementById('to3').onclick = () => go('s3');
+
+  // ----- screen 3: memories one by one -----
+  let listed = false;
+  function showMemories(){
+    if (listed) return; listed = true;
+    const ul = document.getElementById('memories');
+    MEMORIES.forEach((m, k) => {
+      const li = document.createElement('li'); li.textContent = m; li.className = 'in';
+      ul.appendChild(li);
+      setTimeout(() => { li.style.opacity = 1; li.style.transform = 'none'; }, 1200 + k * 700);
+    });
+    setTimeout(() => document.getElementById('to4').classList.add('show'), 1200 + MEMORIES.length * 700);
+  }
+  document.getElementById('to4').onclick = () => go('s4');
+
+  // ----- screen 4: Yes / runaway No -----
+  const yes = document.getElementById('yes'), no = document.getElementById('no'), noText = document.getElementById('noText');
+  const pleas = ["Are you sure? 🥺", "Think once more…", "Please? 🙏", "I'll make it right, promise", "The No button is tired now 😅"];
+  const spots = [[62,62],[8,62],[66,74],[60,88],[36,64]]; // places the No button jumps to
+  let tries = 0, grow = 1;
+  function dodge(e){
+    e.preventDefault();
+    const spot = spots[tries % spots.length];
+    no.style.left = spot[0] + '%';
+    no.style.top  = spot[1] + '%';
+    grow = Math.min(grow + .1, 1.5); yes.style.transform = `scale(${grow})`;
+    noText.textContent = pleas[Math.min(tries++, pleas.length - 1)];
+  }
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('touchstart', dodge, { passive: false });
+  no.addEventListener('click', dodge);
+  yes.onclick = () => go('s5');
+
+  // ----- screen 5 -----
+  document.getElementById('replay').onclick = () => location.reload();
+
+  // ----- floating hearts -----
+  const colors = ['#B7303F', '#E58C9E', '#F4B6C2', '#C49A98', '#9E1F33'];
+  function heart(){
+    const h = document.createElement('div'); h.className = 'heart'; h.textContent = '♥';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (12 + Math.random() * 22) + 'px';
+    h.style.color = colors[Math.floor(Math.random() * colors.length)];
+    h.style.animationDuration = (5 + Math.random() * 5) + 's';
+    h.style.opacity = .5 + Math.random() * .5;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 11000);
+  }
+  setInterval(heart, 900);
+  function burst(n){ for (let k = 0; k < n; k++) setTimeout(heart, k * 70); }
+</script>
+</body>
+</html>
